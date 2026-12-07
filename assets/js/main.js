@@ -63,7 +63,7 @@
       if (header.classList.contains('menu-open')) { header.classList.remove('menu-open'); if (toggle) { toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); } }
     });
     // close the mobile menu when the screen grows past the breakpoint
-    window.addEventListener('resize', function () { if (window.innerWidth > 960) header.classList.remove('menu-open'); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1040) header.classList.remove('menu-open'); });
   }
 
   /* ---------- Back to top ---------- */
@@ -241,47 +241,37 @@
     });
   }
 
-  /* ---------- Contact form: digits-only phone, validation, email hand-off ---------- */
-  function initContactForm() {
-    var form = $('#contact-form');
-    if (!form) return;
-    var alertBox = $('#form-alert', form);
-    var alertText = $('#form-alert-text', form);
-    var success = $('#form-success', form);
-    var phone = $('#phone', form);
-    var service = $('#service', form);
+  /* ---------- Forms: digits-only phone, validation, warning, email hand-off ---------- */
+  var emailRule = function (v) { return !v.trim() ? 'Please enter your email address.' : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email address, like name@company.com.'); };
+  var phoneRule = function (v) { return !v ? 'Please enter your phone number.' : (/^\d{10}$/.test(v) ? '' : 'Phone number must be exactly 10 digits (you entered ' + v.length + ').'); };
+  var nameRule = function (v) { return v.trim().length >= 2 ? '' : 'Please enter your full name.'; };
 
-    // Pre-select a service passed in the link, e.g. contact.html?service=Car%20Rentals
-    var wanted = new URLSearchParams(window.location.search).get('service');
-    if (wanted && service) {
-      Array.prototype.forEach.call(service.options, function (o) { if (o.value === wanted) service.value = wanted; });
-    }
-
-    // Phone: numbers only, never more than 10. Single typed letters are blocked outright;
-    // pasted text keeps its digits and drops everything else (handled on 'input' below).
-    phone.addEventListener('beforeinput', function (e) {
+  // Phone fields: numbers only, never more than 10. Single typed letters are blocked outright;
+  // pasted text keeps its digits and drops everything else.
+  function digitsOnly(input, counter) {
+    function updateCount() { if (counter) counter.textContent = input.value.length + '/10 digits'; }
+    input.addEventListener('beforeinput', function (e) {
       if (e.inputType === 'insertText' && e.data && e.data.length === 1 && /\D/.test(e.data)) e.preventDefault();
     });
-    phone.addEventListener('keydown', function (e) {
+    input.addEventListener('keydown', function (e) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key.length === 1 && /\D/.test(e.key)) e.preventDefault();
     });
-    phone.addEventListener('input', function () {
-      var clean = phone.value.replace(/\D/g, '').slice(0, 10);
-      if (clean !== phone.value) phone.value = clean;
+    input.addEventListener('input', function () {
+      var clean = input.value.replace(/\D/g, '').slice(0, 10);
+      if (clean !== input.value) input.value = clean;
       updateCount();
     });
-    var counter = $('#phone-count', form);
-    function updateCount() { if (counter) counter.textContent = phone.value.length + '/10 digits'; }
     updateCount();
+  }
 
-    var rules = {
-      name: function (v) { return v.trim().length >= 2 ? '' : 'Please enter your full name.'; },
-      email: function (v) { return !v.trim() ? 'Please enter your email address.' : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email address, like name@company.com.'); },
-      phone: function (v) { return !v ? 'Please enter your phone number.' : (/^\d{10}$/.test(v) ? '' : 'Phone number must be exactly 10 digits (you entered ' + v.length + ').'); },
-      service: function (v) { return v ? '' : 'Please choose a service.'; },
-      message: function (v) { return v.trim().length >= 10 ? '' : (v.trim() ? 'Please add a little more detail (at least 10 characters).' : 'Please tell us what you need.'); }
-    };
+  function setupForm(form, rules, send) {
+    var alertBox = $('.form-alert--error', form);
+    var alertText = $('.form-alert--error [data-alert-text]', form);
+    var success = $('.form-alert--success', form);
+    $$('input[data-digits]', form).forEach(function (input) {
+      digitsOnly(input, document.getElementById(input.getAttribute('data-digits')));
+    });
 
     function check(name) {
       var input = form.elements[name];
@@ -306,11 +296,11 @@
       success.classList.remove('is-visible');
       var names = Object.keys(rules);
       var bad = names.filter(function (n) { return !check(n); });
-      var empty = names.filter(function (n) { return !form.elements[n].value.trim(); });
+      var empty = names.filter(function (n) { return form.elements[n].required && !form.elements[n].value.trim(); });
 
       if (bad.length) {
         alertText.textContent = empty.length
-          ? 'Please fill in all fields before sending. ' + empty.length + ' field' + (empty.length > 1 ? 's are' : ' is') + ' still empty.'
+          ? 'Please fill in all required fields before sending. ' + empty.length + ' field' + (empty.length > 1 ? 's are' : ' is') + ' still empty.'
           : 'Some details need fixing. Please check the highlighted fields.';
         alertBox.classList.remove('is-visible'); void alertBox.offsetWidth; alertBox.classList.add('is-visible');
         form.elements[bad[0]].focus({ preventScroll: true });
@@ -318,16 +308,91 @@
         return;
       }
       alertBox.classList.remove('is-visible');
-
-      var f = form.elements;
-      var subject = 'REQUEST | ' + f.service.value + ' | ' + f.name.value.trim();
-      var body = 'Service: ' + f.service.value +
-        '\nName: ' + f.name.value.trim() +
-        '\nEmail: ' + f.email.value.trim() +
-        '\nPhone: ' + f.cc.value + ' ' + f.phone.value +
-        '\n\nMessage:\n' + f.message.value.trim();
-      window.location.href = 'mailto:ticketing@fourche-maline.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      var mail = send(form.elements);
+      window.location.href = 'mailto:' + mail.to + '?subject=' + encodeURIComponent(mail.subject) + '&body=' + encodeURIComponent(mail.body);
       success.classList.add('is-visible');
+    });
+  }
+
+  /* Contact page */
+  function initContactForm() {
+    var form = $('#contact-form');
+    if (!form) return;
+    var service = form.elements.service;
+
+    // Pre-select a service passed in the link, e.g. contact.html?service=Car%20Rentals
+    var wanted = new URLSearchParams(window.location.search).get('service');
+    if (wanted && service) {
+      Array.prototype.forEach.call(service.options, function (o) { if (o.value === wanted) service.value = wanted; });
+    }
+
+    setupForm(form, {
+      name: nameRule,
+      email: emailRule,
+      phone: phoneRule,
+      service: function (v) { return v ? '' : 'Please choose a service.'; },
+      message: function (v) { return v.trim().length >= 10 ? '' : (v.trim() ? 'Please add a little more detail (at least 10 characters).' : 'Please tell us what you need.'); }
+    }, function (f) {
+      return {
+        // Procurement requests go straight to the procurement desk; everything else to ticketing
+        to: f.service.value === 'Procurement' ? 'procurement@fourche-maline.com' : 'ticketing@fourche-maline.com',
+        subject: 'REQUEST | ' + f.service.value + ' | ' + f.name.value.trim(),
+        body: 'Service: ' + f.service.value +
+          '\nName: ' + f.name.value.trim() +
+          '\nEmail: ' + f.email.value.trim() +
+          '\nPhone: ' + f.cc.value + ' ' + f.phone.value +
+          '\n\nMessage:\n' + f.message.value.trim()
+      };
+    });
+  }
+
+  /* Logistics page: route enquiry */
+  function initRouteForm() {
+    var form = $('#route-form-el');
+    if (!form) return;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var d = new Date();
+    var today = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    var depart = form.elements.depart, ret = form.elements.return_date;
+    depart.min = today; ret.min = today;
+    depart.addEventListener('change', function () { ret.min = depart.value || today; });
+
+    setupForm(form, {
+      kind: function (v) { return v ? '' : 'Please choose what you need moved.'; },
+      from: function (v) { return v.trim().length >= 2 ? '' : 'Please enter where the journey starts.'; },
+      to: function (v) { return v.trim().length >= 2 ? '' : 'Please enter the destination.'; },
+      depart: function (v) { return !v ? 'Please choose a travel date.' : (v < today ? 'The travel date cannot be in the past.' : ''); },
+      return_date: function (v) { return v && depart.value && v < depart.value ? 'The return date must be after the travel date.' : ''; },
+      load: function (v) { return v.trim() ? '' : 'Please tell us how many people or what cargo.'; },
+      name: nameRule,
+      email: emailRule,
+      phone: phoneRule
+    }, function (f) {
+      var route = f.from.value.trim() + ' to ' + f.to.value.trim();
+      return {
+        to: 'ticketing@fourche-maline.com',
+        subject: 'ROUTE ENQUIRY | ' + route + ' | ' + f.name.value.trim(),
+        body: 'Enquiry: ' + f.kind.value +
+          '\nRoute: ' + route +
+          '\nTravel date: ' + f.depart.value +
+          '\nReturn date: ' + (f.return_date.value || 'One way') +
+          '\nPeople / cargo: ' + f.load.value.trim() +
+          '\n\nName: ' + f.name.value.trim() +
+          '\nEmail: ' + f.email.value.trim() +
+          '\nPhone: ' + f.cc.value + ' ' + f.phone.value +
+          '\n\nDetails:\n' + (f.details.value.trim() || 'None')
+      };
+    });
+  }
+
+  /* ---------- Travel: airline logo marquee (duplicates the list for a seamless loop) ---------- */
+  function initMarquee() {
+    $$('.marquee__track').forEach(function (track) {
+      Array.prototype.slice.call(track.children).forEach(function (li) {
+        var copy = li.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        track.appendChild(copy);
+      });
     });
   }
 
@@ -335,6 +400,6 @@
   function initYear() { $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); }); }
 
   document.addEventListener('DOMContentLoaded', function () {
-    initHeader(); initToTop(); initImages(); initReveal(); initPhrase(); initCoverflow(); initAccordion(); initContactForm(); initYear();
+    initHeader(); initToTop(); initImages(); initReveal(); initPhrase(); initCoverflow(); initAccordion(); initContactForm(); initRouteForm(); initMarquee(); initYear();
   });
 })();
