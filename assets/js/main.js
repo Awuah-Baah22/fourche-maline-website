@@ -265,6 +265,14 @@
     updateCount();
   }
 
+  /* ---------- Form delivery (Web3Forms, https://web3forms.com) ----------
+     Paste the access key for each inbox below. Keys are public by design.
+     Leave a key empty and that form falls back to opening the visitor's email app. */
+  var FORM_KEYS = {
+    ticketing: '',   // key created with ticketing@fourche-maline.com
+    procurement: ''  // key created with procurement@fourche-maline.com (optional; uses ticketing if empty)
+  };
+
   function setupForm(form, rules, send) {
     var alertBox = $('.form-alert--error', form);
     var alertText = $('.form-alert--error [data-alert-text]', form);
@@ -309,8 +317,49 @@
       }
       alertBox.classList.remove('is-visible');
       var mail = send(form.elements);
-      window.location.href = 'mailto:' + mail.to + '?subject=' + encodeURIComponent(mail.subject) + '&body=' + encodeURIComponent(mail.body);
-      success.classList.add('is-visible');
+      var key = FORM_KEYS[mail.desk] || FORM_KEYS.ticketing;
+      var successText = $('[data-success-text]', success);
+
+      function done() {
+        form.reset();
+        $$('input[data-digits]', form).forEach(function (i) { i.dispatchEvent(new Event('input')); });
+        success.classList.add('is-visible');
+        success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      }
+
+      // No form key yet: fall back to opening the visitor's email app
+      if (!key) {
+        if (successText && successText.dataset.mailText) successText.textContent = successText.dataset.mailText;
+        window.location.href = 'mailto:' + mail.to + '?subject=' + encodeURIComponent(mail.subject) + '&body=' + encodeURIComponent(mail.body);
+        success.classList.add('is-visible');
+        return;
+      }
+
+      var btn = $('button[type="submit"]', form);
+      var label = btn.innerHTML;
+      btn.classList.add('is-sending'); btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Sending...';
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: key,
+          subject: mail.subject,
+          from_name: 'Fourche Maline website',
+          replyto: form.elements.email.value.trim(),
+          botcheck: form.elements.botcheck ? form.elements.botcheck.checked : false,
+          message: mail.body
+        })
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (!res.success) throw new Error(res.message || 'Send failed');
+        done();
+      }).catch(function () {
+        alertText.innerHTML = 'Sorry, your message could not be sent just now. Please try again, or email us at <a href="mailto:' + mail.to + '">' + mail.to + '</a>.';
+        alertBox.classList.add('is-visible');
+        alertBox.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      }).then(function () {
+        btn.classList.remove('is-sending'); btn.removeAttribute('aria-busy'); btn.innerHTML = label;
+      });
     });
   }
 
@@ -335,6 +384,7 @@
     }, function (f) {
       return {
         // Procurement requests go straight to the procurement desk; everything else to ticketing
+        desk: f.service.value === 'Procurement' ? 'procurement' : 'ticketing',
         to: f.service.value === 'Procurement' ? 'procurement@fourche-maline.com' : 'ticketing@fourche-maline.com',
         subject: 'REQUEST | ' + f.service.value + ' | ' + f.name.value.trim(),
         body: 'Service: ' + f.service.value +
@@ -370,6 +420,7 @@
     }, function (f) {
       var route = f.from.value.trim() + ' to ' + f.to.value.trim();
       return {
+        desk: 'ticketing',
         to: 'ticketing@fourche-maline.com',
         subject: 'ROUTE ENQUIRY | ' + route + ' | ' + f.name.value.trim(),
         body: 'Enquiry: ' + f.kind.value +

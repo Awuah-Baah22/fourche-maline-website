@@ -704,3 +704,7 @@ a.iata-badge:hover { background: rgba(255, 255, 255, .18); color: var(--white); 
   .marquee { overflow-x: auto; }
   .marquee__track { animation: none; }
 }
+
+/* Form spam trap (hidden from people) and sending state */
+.hp-field { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.btn.is-sending { opacity: .75; cursor: progress; pointer-events: none; }
