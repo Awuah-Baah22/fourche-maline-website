@@ -33,7 +33,7 @@ Site files for search engines and hosting:
 - `sitemap.xml` and `robots.txt` list the pages for Google. If the site moves to its own domain, replace `https://fourche-maline-website.pages.dev` in these two files and in the `canonical`, `og:` and `twitter:` tags and JSON-LD of every page.
 - `404.html` is shown by Cloudflare Pages for any missing page.
 - `_headers` sets security headers (including a Content Security Policy) and caching on Cloudflare Pages. If you add a new outside service (fonts, images, scripts, embeds), add its address to the policy or the browser will block it.
-- `site.webmanifest` plus `assets/img/icon-192.png`, `icon-512.png`, `apple-touch-icon.png` and `favicon-32.png` give the site its app icon on phones.
+- `favicon.ico`, `site.webmanifest` plus `assets/img/icon-192.png`, `icon-512.png`, `apple-touch-icon.png` and `favicon-32.png` give the site its app icon on phones.
 - `assets/img/og-image.jpg` (1200x630) is the preview picture shown when a link is shared on WhatsApp, LinkedIn, Facebook or X.
 
 ## Contact form

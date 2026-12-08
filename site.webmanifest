@@ -4,7 +4,7 @@
   "description": "Engineering, manpower, procurement, IATA-accredited travel and logistics support in Ghana.",
   "start_url": "/index.html",
   "display": "standalone",
-  "background_color": "#070a2b",
+  "background_color": "#ffffff",
   "theme_color": "#070a2b",
   "icons": [
     { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
