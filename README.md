@@ -9,7 +9,7 @@ Static website built with plain HTML, CSS and vanilla JavaScript. No build step,
 | `about.html` | About (mission, vision, purpose, values) |
 | `services.html` | All services |
 | `travel.html` | Services › Travel & logistics (air ticketing, hotels, tours, airline logo strip) |
-| `logistics.html` | Logistics + route enquiry form |
+| `logistics.html` | Logistics, ground transport and fleet |
 | `compliance.html` | Services › Permits & compliance |
 | `operations.html` | Services › Operations support |
 | `workforce.html` | HR & Manpower |
@@ -42,7 +42,7 @@ Site files for search engines and hosting:
 - Forms send through Web3Forms (free). Paste the access keys into `FORM_KEYS` at the top of the form code in `assets/js/main.js`: `ticketing` for ticketing@fourche-maline.com and, optionally, `procurement` for procurement@fourche-maline.com. Keys are made at https://web3forms.com and are safe to publish.
 - A hidden spam-trap field (`botcheck`) stops simple bots. The button shows "Sending..." and a success or error message appears.
 - If no key is set, the form falls back to opening the visitor's email app with the request addressed to ticketing@fourche-maline.com (Procurement requests go to procurement@fourche-maline.com) and the subject `REQUEST | <service> | <name>`.
-- The route enquiry form on `logistics.html` works the same way and sends `ROUTE ENQUIRY | <from> to <to> | <name>` to ticketing@fourche-maline.com. Return date and extra details are optional; travel dates cannot be in the past.
+- Logistics, car rental and route requests use the same contact form (service "Car Rentals & Fleet Management").
 - Links can pre-select a service, e.g. `contact.html?service=Car%20Rentals`.
 
 ## Map
@@ -57,4 +57,4 @@ Engineered Fire Piping photos and logo (partner material from firepiping.com) ar
 The header and footer are repeated in each page. If you change a menu link or phone number, update it in all ten HTML files (search-and-replace works well).
 
 ## Cache busting
-CSS and JS are linked with `?v=1.2`. After editing them, bump the number in each page so returning visitors get the new version.
+CSS and JS are linked with `?v=1.3`. After editing them, bump the number in each page so returning visitors get the new version.

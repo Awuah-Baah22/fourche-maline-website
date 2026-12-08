@@ -708,3 +708,65 @@ a.iata-badge:hover { background: rgba(255, 255, 255, .18); color: var(--white); 
 /* Form spam trap (hidden from people) and sending state */
 .hp-field { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .btn.is-sending { opacity: .75; cursor: progress; pointer-events: none; }
+
+/* =========================================================
+   Type scale (v1.3)
+   H1 56 Bold · H2 36 Semibold · H3 26 Semibold · Paragraph 17 Regular · Small 13
+   ========================================================= */
+body { font-size: 17px; }
+h1, .display { font-size: clamp(34px, 4.4vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -.03em; }
+h2, .h2,
+.row-card__body h2, .ed-row h2, .cta-band h2, .cta-simple h2, .footer-cta h2,
+.contact-form h2, .partner-head h2, .iata-card h2 { font-size: clamp(26px, 2.8vw, 36px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+h3, .h3,
+.row-card__body h3, .feature h3, .cf-card h3, .photo-card .media h3, .wide-card .media h3, .vcard h3,
+.gtile__body strong, .gtile--sm .gtile__body strong, .route-aside h3 { font-size: clamp(21px, 2vw, 26px); font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+.footer-col h3 { font-size: 13px; font-weight: 700; }
+p, .lead, .hero p, .cf-card p, .feature p, .row-card__body > p, .ed-row p, .photo-card__body p,
+.gtile__body p, .check-rows p, .steps p, .why-list p, .tile p, .icon-rows p, .timeline p,
+.iata-card p, .wide-card__body > p, .cta-band p, .footer-cta p, .vcard p { font-size: 17px; font-weight: 400; }
+.wide-card__body > p { line-height: 1.6; }
+.statement { font-size: clamp(19px, 1.8vw, 23px); font-weight: 500; line-height: 1.55; }
+.eyebrow, small, .field__hint, .note, .footer-bottom, .map-card span, .dropdown span { font-size: 13px; }
+
+/* Home hero: rotating phrase reserves the height of its longest line, so nothing below moves */
+.hero__phrase { display: inline-grid; }
+.hero__phrase > span { grid-area: 1 / 1; opacity: 0; visibility: hidden; }
+.hero__phrase > span.is-on { opacity: 1; visibility: visible; animation: phraseIn .7s var(--ease) both; }
+
+/* IATA logo (footer + home band) */
+.iata-logo { display: inline-flex; margin-top: 22px; padding: 12px 18px; border-radius: 14px; background: var(--white); }
+.iata-logo img { height: 46px; width: auto; }
+.iata-card .iata-logo { margin: 0; padding: 14px 20px; box-shadow: 0 0 0 1px var(--line); }
+.iata-card .iata-logo img { height: 64px; }
+
+/* Smaller service carousel */
+.coverflow { height: 470px; }
+.cf-card { width: 300px; height: 400px; border-radius: 22px; }
+.cf-card__body { gap: 8px; padding: 0 20px 20px; }
+.cf-card .btn { min-height: 48px; }
+
+/* Check marks: solid circle with a crisp white tick */
+.tick-list li::before {
+  width: 22px; height: 22px; background: var(--teal-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8.5'/%3E%3C/svg%3E") center / 14px no-repeat;
+  box-shadow: 0 2px 6px -2px rgba(11, 127, 128, .6);
+}
+.tick-list li { font-size: 16px; font-weight: 500; }
+
+/* Photo slideshow inside a card (fades every 3 s) */
+.slides { position: relative; }
+.slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s var(--ease); }
+.slides img.is-on { opacity: 1; }
+.slides__dots { position: absolute; left: 0; right: 0; bottom: 16px; z-index: 2; display: flex; justify-content: center; gap: 6px; }
+.slides__dots span { width: 7px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, .55); transition: width .4s var(--ease), background-color .3s; }
+.slides__dots span.is-on { width: 22px; background: var(--white); }
+
+@media (max-width: 700px) {
+  .coverflow { height: 420px; }
+  .cf-card { width: 72vw; max-width: 300px; height: 370px; }
+  .iata-card .iata-logo img { height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slides img { transition: none; }
+}
+.slides img.is-loaded:not(.is-on), .slides img:not(.is-on) { opacity: 0; transform: none; }

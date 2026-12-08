@@ -119,17 +119,48 @@
   /* ---------- Home: rotating hero phrase ---------- */
   function initPhrase() {
     var el = $('[data-phrases]');
-    if (!el || reduceMotion) return;
+    if (!el) return;
     var phrases;
     try { phrases = JSON.parse(el.getAttribute('data-phrases')); } catch (e) { return; }
+    // Stack every phrase in the same grid cell so the heading keeps the height of the longest one
+    el.textContent = '';
+    var spans = phrases.map(function (p, n) {
+      var s = document.createElement('span');
+      s.textContent = p;
+      if (n) s.setAttribute('aria-hidden', 'true'); else s.className = 'is-on';
+      el.appendChild(s);
+      return s;
+    });
+    if (reduceMotion || spans.length < 2) return;
     var i = 0;
     setInterval(function () {
-      i = (i + 1) % phrases.length;
-      el.classList.remove('is-swapping');
-      void el.offsetWidth; // restart animation
-      el.textContent = phrases[i];
-      el.classList.add('is-swapping');
+      spans[i].classList.remove('is-on'); spans[i].setAttribute('aria-hidden', 'true');
+      i = (i + 1) % spans.length;
+      spans[i].classList.add('is-on'); spans[i].removeAttribute('aria-hidden');
     }, 3000);
+  }
+
+  /* ---------- Photo slideshows inside cards (every 3 seconds) ---------- */
+  function initSlides() {
+    $$('.slides').forEach(function (box) {
+      var imgs = $$('img', box);
+      if (imgs.length < 2) return;
+      var dots = document.createElement('div');
+      dots.className = 'slides__dots'; dots.setAttribute('aria-hidden', 'true');
+      imgs.forEach(function (img, n) {
+        img.classList.toggle('is-on', n === 0);
+        dots.appendChild(document.createElement('span'));
+      });
+      box.appendChild(dots);
+      var marks = $$('span', dots), i = 0;
+      marks[0].classList.add('is-on');
+      if (reduceMotion) return;
+      setInterval(function () {
+        imgs[i].classList.remove('is-on'); marks[i].classList.remove('is-on');
+        i = (i + 1) % imgs.length;
+        imgs[i].classList.add('is-on'); marks[i].classList.add('is-on');
+      }, 3000);
+    });
   }
 
   /* ---------- Home: coverflow slider (drag, swipe, arrows, dots, keys, autoplay) ---------- */
@@ -396,46 +427,6 @@
     });
   }
 
-  /* Logistics page: route enquiry */
-  function initRouteForm() {
-    var form = $('#route-form-el');
-    if (!form) return;
-    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-    var d = new Date();
-    var today = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-    var depart = form.elements.depart, ret = form.elements.return_date;
-    depart.min = today; ret.min = today;
-    depart.addEventListener('change', function () { ret.min = depart.value || today; });
-
-    setupForm(form, {
-      kind: function (v) { return v ? '' : 'Please choose what you need moved.'; },
-      from: function (v) { return v.trim().length >= 2 ? '' : 'Please enter where the journey starts.'; },
-      to: function (v) { return v.trim().length >= 2 ? '' : 'Please enter the destination.'; },
-      depart: function (v) { return !v ? 'Please choose a travel date.' : (v < today ? 'The travel date cannot be in the past.' : ''); },
-      return_date: function (v) { return v && depart.value && v < depart.value ? 'The return date must be after the travel date.' : ''; },
-      load: function (v) { return v.trim() ? '' : 'Please tell us how many people or what cargo.'; },
-      name: nameRule,
-      email: emailRule,
-      phone: phoneRule
-    }, function (f) {
-      var route = f.from.value.trim() + ' to ' + f.to.value.trim();
-      return {
-        desk: 'ticketing',
-        to: 'ticketing@fourche-maline.com',
-        subject: 'ROUTE ENQUIRY | ' + route + ' | ' + f.name.value.trim(),
-        body: 'Enquiry: ' + f.kind.value +
-          '\nRoute: ' + route +
-          '\nTravel date: ' + f.depart.value +
-          '\nReturn date: ' + (f.return_date.value || 'One way') +
-          '\nPeople / cargo: ' + f.load.value.trim() +
-          '\n\nName: ' + f.name.value.trim() +
-          '\nEmail: ' + f.email.value.trim() +
-          '\nPhone: ' + f.cc.value + ' ' + f.phone.value +
-          '\n\nDetails:\n' + (f.details.value.trim() || 'None')
-      };
-    });
-  }
-
   /* ---------- Travel: airline logo marquee (duplicates the list for a seamless loop) ---------- */
   function initMarquee() {
     $$('.marquee__track').forEach(function (track) {
@@ -451,6 +442,6 @@
   function initYear() { $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); }); }
 
   document.addEventListener('DOMContentLoaded', function () {
-    initHeader(); initToTop(); initImages(); initReveal(); initPhrase(); initCoverflow(); initAccordion(); initContactForm(); initRouteForm(); initMarquee(); initYear();
+    initHeader(); initToTop(); initImages(); initReveal(); initPhrase(); initCoverflow(); initAccordion(); initContactForm(); initSlides(); initMarquee(); initYear();
   });
 })();
