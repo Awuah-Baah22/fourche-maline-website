@@ -301,7 +301,7 @@
      Paste each inbox's access key between its quotes (create it at web3forms.com with that email).
      Keys are public by design. Left empty, that inbox falls back to opening the visitor's email app. */
   var INBOXES = {
-    ticketing:   { email: 'ticketing@fourche-maline.com',   key: '' },
+    ticketing:   { email: 'ticketing@fourche-maline.com',   key: 'b56b7f61-4640-4d37-a026-7d5a05db97b8' },
     procurement: { email: 'procurement@fourche-maline.com', key: 'da7c1ff6-5924-4408-897d-0b1ae87e3703' }
   };
   // Services whose enquiries go to the ticketing inbox (must match the option text on the contact page)

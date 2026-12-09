@@ -57,4 +57,4 @@ Engineered Fire Piping photos and logo (partner material from firepiping.com) ar
 The header and footer are repeated in each page. If you change a menu link or phone number, update it in all ten HTML files (search-and-replace works well).
 
 ## Cache busting
-CSS and JS are linked with `?v=1.5`. After editing them, bump the number in each page so returning visitors get the new version.
+CSS and JS are linked with `?v=1.6`. After editing them, bump the number in each page so returning visitors get the new version.
