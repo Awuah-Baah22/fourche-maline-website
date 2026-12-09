@@ -297,17 +297,36 @@
   }
 
   /* ---------- Form delivery (Web3Forms, https://web3forms.com) ----------
-     Paste the access key for each inbox below. Keys are public by design.
-     Leave a key empty and that form falls back to opening the visitor's email app. */
-  var FORM_KEYS = {
-    ticketing: '',   // key created with ticketing@fourche-maline.com
-    procurement: ''  // key created with procurement@fourche-maline.com (optional; uses ticketing if empty)
+     Two inboxes: travel enquiries go to ticketing, everything else to procurement.
+     Paste each inbox's access key between its quotes (create it at web3forms.com with that email).
+     Keys are public by design. Left empty, that inbox falls back to opening the visitor's email app. */
+  var INBOXES = {
+    ticketing:   { email: 'ticketing@fourche-maline.com',   key: '' },
+    procurement: { email: 'procurement@fourche-maline.com', key: '' }
   };
+  // Services whose enquiries go to the ticketing inbox (must match the option text on the contact page)
+  var TICKETING_SERVICES = ['Ticketing & Logistics', 'Hotel Reservations', 'Travel & Tours', 'Car Rentals & Fleet Management'];
+
+  /* Thank-you dialog shown after a request is sent */
+  function showThanks(firstName, viaEmailApp) {
+    var dlg = document.getElementById('thanks-dialog');
+    if (!dlg || typeof dlg.showModal !== 'function') return false;
+    $('#thanks-title', dlg).textContent = firstName ? 'Thank you, ' + firstName + '!' : 'Thank you!';
+    var text = $('#thanks-text', dlg);
+    text.textContent = viaEmailApp ? text.dataset.mailText : text.dataset.sentText;
+    if (!dlg.dataset.ready) {
+      dlg.dataset.ready = '1';
+      $$('[data-close]', dlg).forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
+      // Clicking the dimmed backdrop also closes it
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    }
+    if (!dlg.open) dlg.showModal();
+    return true;
+  }
 
   function setupForm(form, rules, send) {
     var alertBox = $('.form-alert--error', form);
     var alertText = $('.form-alert--error [data-alert-text]', form);
-    var success = $('.form-alert--success', form);
     $$('input[data-digits]', form).forEach(function (input) {
       digitsOnly(input, document.getElementById(input.getAttribute('data-digits')));
     });
@@ -332,7 +351,6 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      success.classList.remove('is-visible');
       var names = Object.keys(rules);
       var bad = names.filter(function (n) { return !check(n); });
       var empty = names.filter(function (n) { return form.elements[n].required && !form.elements[n].value.trim(); });
@@ -348,21 +366,19 @@
       }
       alertBox.classList.remove('is-visible');
       var mail = send(form.elements);
-      var key = FORM_KEYS[mail.desk] || FORM_KEYS.ticketing;
-      var successText = $('[data-success-text]', success);
+      var key = mail.key;
+      var firstName = (form.elements.name.value.trim().split(/\s+/)[0] || '').slice(0, 40);
 
-      function done() {
+      function done(viaEmailApp) {
         form.reset();
         $$('input[data-digits]', form).forEach(function (i) { i.dispatchEvent(new Event('input')); });
-        success.classList.add('is-visible');
-        success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        showThanks(firstName, viaEmailApp);
       }
 
-      // No form key yet: fall back to opening the visitor's email app
+      // No key for this inbox yet: fall back to opening the visitor's email app
       if (!key) {
-        if (successText && successText.dataset.mailText) successText.textContent = successText.dataset.mailText;
         window.location.href = 'mailto:' + mail.to + '?subject=' + encodeURIComponent(mail.subject) + '&body=' + encodeURIComponent(mail.body);
-        success.classList.add('is-visible');
+        done(true);
         return;
       }
 
@@ -383,7 +399,7 @@
         })
       }).then(function (r) { return r.json(); }).then(function (res) {
         if (!res.success) throw new Error(res.message || 'Send failed');
-        done();
+        done(false);
       }).catch(function () {
         alertText.innerHTML = 'Sorry, your message could not be sent just now. Please try again, or email us at <a href="mailto:' + mail.to + '">' + mail.to + '</a>.';
         alertBox.classList.add('is-visible');
@@ -413,10 +429,10 @@
       service: function (v) { return v ? '' : 'Please choose a service.'; },
       message: function (v) { return v.trim().length >= 10 ? '' : (v.trim() ? 'Please add a little more detail (at least 10 characters).' : 'Please tell us what you need.'); }
     }, function (f) {
+      var inbox = TICKETING_SERVICES.indexOf(f.service.value) > -1 ? INBOXES.ticketing : INBOXES.procurement;
       return {
-        // Procurement requests go straight to the procurement desk; everything else to ticketing
-        desk: f.service.value === 'Procurement' ? 'procurement' : 'ticketing',
-        to: f.service.value === 'Procurement' ? 'procurement@fourche-maline.com' : 'ticketing@fourche-maline.com',
+        to: inbox.email,
+        key: inbox.key,
         subject: 'REQUEST | ' + f.service.value + ' | ' + f.name.value.trim(),
         body: 'Service: ' + f.service.value +
           '\nName: ' + f.name.value.trim() +

@@ -1,0 +1,3 @@
+# Keep the developer README off the public site (GitHub still shows it)
+/README.md / 301
+/README / 301
