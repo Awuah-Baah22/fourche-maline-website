@@ -41,7 +41,7 @@ Site files for search engines and hosting:
 - Phone accepts digits only and must be exactly 10 digits (letters are blocked; pasted text keeps only the digits).
 - Forms send through Web3Forms (free). Two inboxes: Ticketing & Logistics, Hotel Reservations, Travel & Tours and Car Rentals & Fleet Management go to ticketing@fourche-maline.com; every other service goes to procurement@fourche-maline.com (the only email shown on the site). Paste each inbox's Web3Forms key into `INBOXES` at the top of the form code in `assets/js/main.js`; the list of travel services is `TICKETING_SERVICES` just below it. Keys are made at https://web3forms.com and are safe to publish.
 - A hidden spam-trap field (`botcheck`) stops simple bots. The button shows "Sending..."; on success a thank-you dialog opens, on failure an error message appears.
-- If no key is set, the form falls back to opening the visitor's email app with the request addressed to the right inbox and the subject `REQUEST | <service> | <name>`.
+- If no key is set, the form falls back to opening the visitor's email app with the request addressed to the right inbox and the subject `REQUEST | <service>`.
 - Logistics, car rental and route requests use the same contact form (service "Car Rentals & Fleet Management").
 - Links can pre-select a service, e.g. `contact.html?service=Car%20Rentals`.
 
@@ -57,4 +57,4 @@ Engineered Fire Piping photos and logo (partner material from firepiping.com) ar
 The header and footer are repeated in each page. If you change a menu link or phone number, update it in all ten HTML files (search-and-replace works well).
 
 ## Cache busting
-CSS and JS are linked with `?v=1.4`. After editing them, bump the number in each page so returning visitors get the new version.
+CSS and JS are linked with `?v=1.5`. After editing them, bump the number in each page so returning visitors get the new version.

@@ -302,7 +302,7 @@
      Keys are public by design. Left empty, that inbox falls back to opening the visitor's email app. */
   var INBOXES = {
     ticketing:   { email: 'ticketing@fourche-maline.com',   key: '' },
-    procurement: { email: 'procurement@fourche-maline.com', key: '' }
+    procurement: { email: 'procurement@fourche-maline.com', key: 'da7c1ff6-5924-4408-897d-0b1ae87e3703' }
   };
   // Services whose enquiries go to the ticketing inbox (must match the option text on the contact page)
   var TICKETING_SERVICES = ['Ticketing & Logistics', 'Hotel Reservations', 'Travel & Tours', 'Car Rentals & Fleet Management'];
@@ -433,7 +433,7 @@
       return {
         to: inbox.email,
         key: inbox.key,
-        subject: 'REQUEST | ' + f.service.value + ' | ' + f.name.value.trim(),
+        subject: 'REQUEST | ' + f.service.value,
         body: 'Service: ' + f.service.value +
           '\nName: ' + f.name.value.trim() +
           '\nEmail: ' + f.email.value.trim() +
