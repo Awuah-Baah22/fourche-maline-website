@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Contact | Fourche Maline Energy Ltd">
 <meta property="og:description" content="Contact Fourche Maline Energy Ltd at Agyir House, West Airport Residential, Accra. Call +233 55 133 9122 or send us a message.">
-<meta property="og:url" content="https://fourche-maline-website.pages.dev/contact.html">
+<meta property="og:url" content="https://fourche-maline-website.pages.dev/contact">
 <meta property="og:site_name" content="Fourche Maline Energy Ltd">
 <meta property="og:locale" content="en_GH">
 <meta property="og:image" content="https://fourche-maline-website.pages.dev/assets/img/og-image.jpg">
@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Contact | Fourche Maline Energy Ltd">
 <meta name="twitter:description" content="Contact Fourche Maline Energy Ltd at Agyir House, West Airport Residential, Accra. Call +233 55 133 9122 or send us a message.">
 <meta name="twitter:image" content="https://fourche-maline-website.pages.dev/assets/img/og-image.jpg">
-<link rel="canonical" href="https://fourche-maline-website.pages.dev/contact.html">
+<link rel="canonical" href="https://fourche-maline-website.pages.dev/contact">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -29,8 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@1,600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=1.6">
-<script src="assets/js/main.js?v=1.6" defer></script>
+<link rel="stylesheet" href="assets/css/styles.css?v=1.7">
+<script src="assets/js/main.js?v=1.7" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -83,7 +83,7 @@
 </header>
 <main id="main">
 <section class="hero" style="min-height:560px">
-  <div class="hero__media"><img src="https://images.unsplash.com/photo-1568025848823-86404cd04ad1?w=1200&fit=crop&auto=format&q=72" srcset="https://images.unsplash.com/photo-1568025848823-86404cd04ad1?w=640&fit=crop&auto=format&q=72 640w, https://images.unsplash.com/photo-1568025848823-86404cd04ad1?w=1024&fit=crop&auto=format&q=72 1024w, https://images.unsplash.com/photo-1568025848823-86404cd04ad1?w=1600&fit=crop&auto=format&q=72 1600w, https://images.unsplash.com/photo-1568025848823-86404cd04ad1?w=2200&fit=crop&auto=format&q=72 2200w" sizes="100vw" alt="Aerial view of Accra city" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async"></div>
+  <div class="hero__media"><picture><source media="(max-width: 760px)" srcset="https://images.unsplash.com/photo-1568025848823-86404cd04ad1?w=480&h=800&fit=crop&auto=format&q=60 480w, https://images.unsplash.com/photo-1568025848823-86404cd04ad1?w=720&h=1200&fit=crop&auto=format&q=60 720w" sizes="100vw"><img src="https://images.unsplash.com/photo-1568025848823-86404cd04ad1?w=1200&fit=crop&auto=format&q=72" srcset="https://images.unsplash.com/photo-1568025848823-86404cd04ad1?w=640&fit=crop&auto=format&q=72 640w, https://images.unsplash.com/photo-1568025848823-86404cd04ad1?w=1024&fit=crop&auto=format&q=72 1024w, https://images.unsplash.com/photo-1568025848823-86404cd04ad1?w=1600&fit=crop&auto=format&q=72 1600w, https://images.unsplash.com/photo-1568025848823-86404cd04ad1?w=2200&fit=crop&auto=format&q=72 2200w" sizes="100vw" alt="Aerial view of Accra city" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async"></picture></div>
   <div class="container hero__content" style="padding-bottom:170px">
     <span class="eyebrow">Contact</span>
     <h1 class="display">Let’s talk about <span class="serif c-orange">what you need.</span></h1>
@@ -131,9 +131,9 @@
               <option value="+49">DE +49</option>
               <option value="+33">FR +33</option>
             </select>
-            <input class="input" id="phone" name="phone" type="tel" data-digits="phone-count" inputmode="numeric" pattern="[0-9]{10}" placeholder="0241234567" autocomplete="tel-national" required aria-describedby="phone-hint phone-err">
+            <input class="input" id="phone" name="phone" type="tel" data-digits="phone-count" inputmode="numeric" pattern="[0-9]{7,13}" placeholder="0241234567" autocomplete="tel-national" required aria-describedby="phone-hint phone-err">
           </div>
-          <span class="field__hint" id="phone-hint">Numbers only, exactly 10 digits. <span id="phone-count" aria-live="polite">0/10 digits</span></span>
+          <span class="field__hint" id="phone-hint">Numbers only, without the country code. <span id="phone-count" aria-live="polite">0 digits</span></span>
           <p class="field__error" id="phone-err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span></span></p>
         </div>
 

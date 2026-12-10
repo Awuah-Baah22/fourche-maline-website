@@ -693,7 +693,7 @@ a.iata-badge:hover { background: rgba(255, 255, 255, .18); color: var(--white); 
   .iata-card .btn { justify-self: stretch; }
   .field-row { grid-template-columns: minmax(0, 1fr); }
   .route-aside { padding: 30px 24px; }
-  .marquee li { width: 160px; height: 84px; }
+  .marquee li { width: 160px; height: 84px; } 
   .gtile--sm { min-height: 300px; }
 }
 
@@ -803,3 +803,16 @@ p, .lead, .hero p, .cf-card p, .feature p, .row-card__body > p, .ed-row p, .phot
 @keyframes thanksPop { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
 @keyframes thanksDraw { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .thanks[open], .thanks[open] .thanks__ring, .thanks[open] .thanks__tick { animation: none; } }
+
+/* Pause / play controls for moving content */
+.motion-btn { cursor: pointer; }
+.motion-btn svg { width: 16px; height: 16px; }
+.cf-controls .motion-btn svg { width: 18px; height: 18px; }
+.motion-btn--hero, .motion-btn--media { position: absolute; z-index: 3; width: 40px; height: 40px; border-radius: 999px; border: 0; display: grid; place-items: center; color: var(--white); background: rgba(7, 10, 43, .55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); backdrop-filter: blur(6px); transition: background-color .3s; }
+.motion-btn--hero:hover, .motion-btn--media:hover { background: rgba(7, 10, 43, .85); }
+.motion-btn--hero { right: 24px; bottom: 24px; }
+.hero--home .motion-btn--hero { bottom: 56px; } /* clears the IATA card that overlaps the home hero */
+.motion-btn--media { right: 14px; bottom: 10px; width: 36px; height: 36px; }
+.marquee.is-paused .marquee__track { animation-play-state: paused; }
+.marquee-controls { display: flex; justify-content: center; margin-top: 20px; }
+.marquee-controls .icon-btn { width: 44px; height: 44px; }

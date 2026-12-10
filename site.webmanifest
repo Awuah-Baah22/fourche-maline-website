@@ -2,7 +2,7 @@
   "name": "Fourche Maline Energy Ltd",
   "short_name": "Fourche Maline",
   "description": "Engineering, manpower, procurement, IATA-accredited travel and logistics support in Ghana.",
-  "start_url": "/index.html",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#070a2b",

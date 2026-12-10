@@ -117,6 +117,24 @@
   }
 
   /* ---------- Home: rotating hero phrase ---------- */
+  /* ---------- Pause / play control for anything that moves on its own (WCAG 2.2.2) ---------- */
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/></svg>';
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.2-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>';
+  function motionButton(what, className, onChange) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'motion-btn ' + (className || '');
+    var stopped = false;
+    function render() {
+      b.innerHTML = stopped ? ICON_PLAY : ICON_PAUSE; // fixed icons only, no user content
+      b.setAttribute('aria-label', (stopped ? 'Play ' : 'Pause ') + what);
+      b.title = (stopped ? 'Play ' : 'Pause ') + what;
+    }
+    b.addEventListener('click', function () { stopped = !stopped; render(); onChange(stopped); });
+    render();
+    return b;
+  }
+
   function initPhrase() {
     var el = $('[data-phrases]');
     if (!el) return;
@@ -132,8 +150,11 @@
       return s;
     });
     if (reduceMotion || spans.length < 2) return;
-    var i = 0;
+    var i = 0, stopped = false;
+    var hero = el.closest('.hero');
+    if (hero) hero.appendChild(motionButton('headline animation', 'motion-btn--hero', function (s) { stopped = s; }));
     setInterval(function () {
+      if (stopped || document.hidden) return;
       spans[i].classList.remove('is-on'); spans[i].setAttribute('aria-hidden', 'true');
       i = (i + 1) % spans.length;
       spans[i].classList.add('is-on'); spans[i].removeAttribute('aria-hidden');
@@ -155,7 +176,12 @@
       var marks = $$('span', dots), i = 0;
       marks[0].classList.add('is-on');
       if (reduceMotion) return;
+      var stopped = false, hovered = false;
+      box.addEventListener('mouseenter', function () { hovered = true; });
+      box.addEventListener('mouseleave', function () { hovered = false; });
+      box.appendChild(motionButton('slideshow', 'motion-btn--media', function (s) { stopped = s; }));
       setInterval(function () {
+        if (stopped || hovered || document.hidden) return;
         imgs[i].classList.remove('is-on'); marks[i].classList.remove('is-on');
         i = (i + 1) % imgs.length;
         imgs[i].classList.add('is-on'); marks[i].classList.add('is-on');
@@ -250,7 +276,10 @@
     ['mouseenter', 'focusin'].forEach(function (ev) { stage.addEventListener(ev, function () { paused = true; }); });
     ['mouseleave', 'focusout'].forEach(function (ev) { stage.addEventListener(ev, function () { paused = false; }); });
     if (!reduceMotion) {
-      setInterval(function () { if (!paused && !drag && !document.hidden) go(active + 1); }, 4000);
+      var stopped = false;
+      var controls = $('.cf-controls');
+      if (controls) controls.insertBefore(motionButton('services slider', 'icon-btn', function (s) { stopped = s; }), controls.firstChild);
+      setInterval(function () { if (!stopped && !paused && !drag && !document.hidden) go(active + 1); }, 4000);
     }
     window.addEventListener('resize', layout);
     layout();
@@ -274,13 +303,22 @@
 
   /* ---------- Forms: digits-only phone, validation, warning, email hand-off ---------- */
   var emailRule = function (v) { return !v.trim() ? 'Please enter your email address.' : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email address, like name@company.com.'); };
-  var phoneRule = function (v) { return !v ? 'Please enter your phone number.' : (/^\d{10}$/.test(v) ? '' : 'Phone number must be exactly 10 digits (you entered ' + v.length + ').'); };
+  // Phone numbers are national numbers (country code chosen separately). An optional leading 0 is
+  // ignored, which leaves 7 to 12 digits: covers Ghana (9), France (9), UK/US/Nigeria (10), Germany (10-11).
+  var nationalNumber = function (v) { return v.replace(/^0/, ''); };
+  var phoneRule = function (v) {
+    if (!v) return 'Please enter your phone number.';
+    var n = nationalNumber(v).length;
+    if (n < 7) return 'That number looks too short. Please check it.';
+    if (n > 12) return 'That number looks too long. Please leave out the country code.';
+    return '';
+  };
   var nameRule = function (v) { return v.trim().length >= 2 ? '' : 'Please enter your full name.'; };
 
-  // Phone fields: numbers only, never more than 10. Single typed letters are blocked outright;
+  // Phone fields: numbers only, never more than 13. Single typed letters are blocked outright;
   // pasted text keeps its digits and drops everything else.
   function digitsOnly(input, counter) {
-    function updateCount() { if (counter) counter.textContent = input.value.length + '/10 digits'; }
+    function updateCount() { if (counter) counter.textContent = input.value.length + (input.value.length === 1 ? ' digit' : ' digits'); }
     input.addEventListener('beforeinput', function (e) {
       if (e.inputType === 'insertText' && e.data && e.data.length === 1 && /\D/.test(e.data)) e.preventDefault();
     });
@@ -289,7 +327,7 @@
       if (e.key.length === 1 && /\D/.test(e.key)) e.preventDefault();
     });
     input.addEventListener('input', function () {
-      var clean = input.value.replace(/\D/g, '').slice(0, 10);
+      var clean = input.value.replace(/\D/g, '').slice(0, 13);
       if (clean !== input.value) input.value = clean;
       updateCount();
     });
@@ -437,7 +475,7 @@
         body: 'Service: ' + f.service.value +
           '\nName: ' + f.name.value.trim() +
           '\nEmail: ' + f.email.value.trim() +
-          '\nPhone: ' + f.cc.value + ' ' + f.phone.value +
+          '\nPhone: ' + f.cc.value + ' ' + nationalNumber(f.phone.value) +
           '\n\nMessage:\n' + f.message.value.trim()
       };
     });
@@ -445,6 +483,15 @@
 
   /* ---------- Travel: airline logo marquee (duplicates the list for a seamless loop) ---------- */
   function initMarquee() {
+    var rows = $$('.marquee');
+    if (rows.length && !reduceMotion) {
+      var bar = document.createElement('div');
+      bar.className = 'marquee-controls container';
+      bar.appendChild(motionButton('airline logos', 'icon-btn', function (s) {
+        rows.forEach(function (r) { r.classList.toggle('is-paused', s); });
+      }));
+      rows[rows.length - 1].insertAdjacentElement('afterend', bar);
+    }
     $$('.marquee__track').forEach(function (track) {
       Array.prototype.slice.call(track.children).forEach(function (li) {
         var copy = li.cloneNode(true);
