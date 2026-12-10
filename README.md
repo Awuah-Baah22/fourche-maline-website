@@ -42,7 +42,7 @@ Site files for search engines and hosting:
 - Forms send through Web3Forms (free). Two inboxes: Ticketing & Logistics, Hotel Reservations, Travel & Tours and Car Rentals & Fleet Management go to ticketing@fourche-maline.com; every other service goes to procurement@fourche-maline.com (the only email shown on the site). Paste each inbox's Web3Forms key into `INBOXES` at the top of the form code in `assets/js/main.js`; the list of travel services is `TICKETING_SERVICES` just below it. Keys are made at https://web3forms.com and are safe to publish.
 - A hidden spam-trap field (`botcheck`) stops simple bots. The button shows "Sending..."; on success a thank-you dialog opens, on failure an error message appears.
 - If no key is set, the form falls back to opening the visitor's email app with the request addressed to the right inbox and the subject `REQUEST | <service>`.
-- Logistics, car rental and route requests use the same contact form (service "Car Rentals & Fleet Management").
+- Logistics requests (crew movement, transport, cargo to site) use the service "Logistics" and go to procurement@; car rental requests use "Car Rentals & Fleet Management" and go to ticketing@. The Logistics page and the Travel page's "Moving people or equipment?" button pre-select "Logistics".
 - Links can pre-select a service, e.g. `contact.html?service=Car%20Rentals`.
 
 ## Map
