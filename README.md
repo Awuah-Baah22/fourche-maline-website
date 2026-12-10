@@ -16,7 +16,7 @@ Static website built with plain HTML, CSS and vanilla JavaScript. No build step,
 | `partners.html` | Partners (Altrad Sparrows, CypherCrescent, Engineered Fire Piping) |
 | `contact.html` | Contact form + map |
 
-Shared files: `assets/css/styles.css`, `assets/js/main.js`, logos in `assets/img/`.
+Shared files: `assets/css/styles.css`, `assets/js/main.js`, logos in `assets/img/`, fonts in `assets/fonts/`.
 
 ## Run it
 Open `index.html` in a browser, or serve the folder (recommended, so the map and fonts load exactly as live):
@@ -34,6 +34,7 @@ Site files for search engines and hosting:
 - `404.html` is shown by Cloudflare Pages for any missing page.
 - `_headers` sets security headers (including a Content Security Policy) and caching on Cloudflare Pages. If you add a new outside service (fonts, images, scripts, embeds), add its address to the policy or the browser will block it.
 - `favicon.ico`, `site.webmanifest` plus `assets/img/icon-192.png`, `icon-512.png`, `apple-touch-icon.png` and `favicon-32.png` give the site its app icon on phones.
+- Fonts (Montserrat, Playfair Display italic) are served from `assets/fonts/` (Latin subset, SIL Open Font License), not Google Fonts. `styles.css` also defines size-matched Arial/Georgia fallbacks so text does not jump while the fonts load. The fonts are deliberately not preloaded: on a slow phone connection a preload competed with the stylesheet and delayed the first paint by about 1.6 s, while the size-matched fallbacks already keep the layout still.
 - `assets/img/og-image.jpg` (1200x630) is the preview picture shown when a link is shared on WhatsApp, LinkedIn, Facebook or X.
 
 ## Contact form

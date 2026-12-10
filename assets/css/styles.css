@@ -3,6 +3,17 @@
    Palette: navy #070a2b · teal #12a8a8 · deep teal #0b7f80 · orange #f47b20
    ========================================================================== */
 
+/* ---------- Fonts (served from this site; Latin subset, SIL Open Font License) ----------
+   The "Fallback" faces resize Arial and Georgia to match the real fonts, so text keeps the same
+   size and line breaks while the font file loads (prevents layout shift). Figures were measured
+   from the font files themselves. */
+@font-face { font-family: "Montserrat"; src: url("../fonts/montserrat-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("../fonts/playfair-display-italic-latin-var.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Montserrat Fallback"; src: local("Arial"), local("ArialMT"); font-weight: 100 549; size-adjust: 108.48%; ascent-override: 89.23%; descent-override: 23.14%; line-gap-override: 0%; }
+@font-face { font-family: "Montserrat Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 550 749; size-adjust: 108.33%; ascent-override: 89.35%; descent-override: 23.17%; line-gap-override: 0%; }
+@font-face { font-family: "Montserrat Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 750 900; size-adjust: 110.6%; ascent-override: 87.53%; descent-override: 22.7%; line-gap-override: 0%; }
+@font-face { font-family: "Playfair Fallback"; src: local("Georgia Bold Italic"), local("Georgia-BoldItalic"); font-style: italic; font-weight: 400 900; size-adjust: 87.61%; ascent-override: 123.51%; descent-override: 28.65%; line-gap-override: 0%; }
+
 :root {
   --navy: #070a2b;
   --navy-2: #1a1f4d;
@@ -20,8 +31,8 @@
   --grey: #f5f7fa;
   --white: #ffffff;
 
-  --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Montserrat", "Montserrat Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", "Playfair Fallback", Georgia, serif;
 
   --radius-sm: 14px;
   --radius: 24px;
