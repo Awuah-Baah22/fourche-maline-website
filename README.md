@@ -27,10 +27,10 @@ python -m http.server 8000
 then visit http://localhost:8000
 
 ## Deploy
-Hosted on Cloudflare Pages (https://fourche-maline-website.pages.dev). Nothing to compile: the whole folder is the site.
+Live at https://fourchemalineenergy.com (Cloudflare Pages in the company Cloudflare account, deploying from the `main` branch of Dos-Santos-Limited/fourche-maline-website). Nothing to compile: the whole folder is the site. `www.fourchemalineenergy.com` redirects to the main address through a Cloudflare Redirect Rule (set in the dashboard, not in this repo).
 
 Site files for search engines and hosting:
-- `sitemap.xml` and `robots.txt` list the pages for Google. If the site moves to its own domain, replace `https://fourche-maline-website.pages.dev` in these two files and in the `canonical`, `og:` and `twitter:` tags and JSON-LD of every page.
+- `sitemap.xml` and `robots.txt` list the pages for Google. Every address in them, and in each page's `canonical`, `og:` and `twitter:` tags and JSON-LD, uses `https://fourchemalineenergy.com`. If the domain ever changes, replace it in all of those places.
 - `404.html` is shown by Cloudflare Pages for any missing page.
 - `_headers` sets security headers (including a Content Security Policy) and caching on Cloudflare Pages. If you add a new outside service (fonts, images, scripts, embeds), add its address to the policy or the browser will block it.
 - `favicon.ico`, `site.webmanifest` plus `assets/img/icon-192.png`, `icon-512.png`, `apple-touch-icon.png` and `favicon-32.png` give the site its app icon on phones.
