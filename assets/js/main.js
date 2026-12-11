@@ -1,5 +1,13 @@
 /* ==========================================================================
    Fourche Maline Energy Ltd — site behaviour (vanilla JS, no dependencies)
+
+   Contents (search for the number, e.g. "05 ·", to jump to a section)
+   01 · Header and menus         07 · Home: service slider
+   02 · Back to top              08 · Accordion
+   03 · Image fade-in            09 · Form checks
+   04 · Scroll animations        10 · Form sending and contact page
+   05 · Pause buttons and hero   11 · Travel: airline marquee
+   06 · Photo slideshows         12 · Footer year and start-up
    ========================================================================== */
 (function () {
   'use strict';
@@ -10,7 +18,7 @@
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
 
-  /* ---------- Header: scroll state, mobile menu, dropdowns ---------- */
+  /* ---------- 01 · Header and menus: scroll state, mobile menu, dropdowns ---------- */
   function initHeader() {
     var header = $('.site-header');
     if (!header) return;
@@ -68,14 +76,14 @@
     window.addEventListener('resize', function () { if (window.innerWidth > 1040) header.classList.remove('menu-open'); });
   }
 
-  /* ---------- Back to top ---------- */
+  /* ---------- 02 · Back to top ---------- */
   function initToTop() {
     var btn = $('.to-top');
     if (!btn) return;
     btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
   }
 
-  /* ---------- Images: fade in when loaded ---------- */
+  /* ---------- 03 · Image fade-in: adds .is-loaded once each image arrives ---------- */
   function initImages() {
     $$('.media img').forEach(function (img) {
       var done = function () { img.classList.add('is-loaded'); };
@@ -84,7 +92,7 @@
     });
   }
 
-  /* ---------- Reveal on scroll (sections, buttons, form fields) ---------- */
+  /* ---------- 04 · Scroll animations: sections, buttons and form fields slide in ---------- */
   function initReveal() {
     // Buttons outside the header and slider animate in as their section arrives
     $$('main .btn, main .cat-nav a, .footer-cta .btn').forEach(function (b) {
@@ -118,8 +126,7 @@
     targets.forEach(function (t) { io.observe(t); });
   }
 
-  /* ---------- Home: rotating hero phrase ---------- */
-  /* ---------- Pause / play control for anything that moves on its own (WCAG 2.2.2) ---------- */
+  /* ---------- 05 · Pause buttons and hero: pause / play for anything that moves (WCAG 2.2.2) ---------- */
   var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/></svg>';
   var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.2-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>';
   function motionButton(what, className, onChange) {
@@ -137,6 +144,7 @@
     return b;
   }
 
+  /* Home hero: rotating phrase */
   function initPhrase() {
     var el = $('[data-phrases]');
     if (!el) return;
@@ -163,7 +171,7 @@
     }, 3000);
   }
 
-  /* ---------- Photo slideshows inside cards (every 3 seconds) ---------- */
+  /* ---------- 06 · Photo slideshows inside cards (every 3 seconds) ---------- */
   function initSlides() {
     $$('.slides').forEach(function (box) {
       var imgs = $$('img', box);
@@ -191,7 +199,7 @@
     });
   }
 
-  /* ---------- Home: coverflow slider (drag, swipe, arrows, dots, keys, autoplay) ---------- */
+  /* ---------- 07 · Home: service slider (drag, swipe, arrows, dots, keys, autoplay) ---------- */
   function initCoverflow() {
     var stage = $('.coverflow');
     if (!stage) return;
@@ -287,7 +295,7 @@
     layout();
   }
 
-  /* ---------- Accordion (About values) ---------- */
+  /* ---------- 08 · Accordion (About values) ---------- */
   function initAccordion() {
     var panelCount = 0;
     $$('.accordion').forEach(function (acc) {
@@ -306,7 +314,7 @@
     });
   }
 
-  /* ---------- Forms: digits-only phone, validation, warning, email hand-off ---------- */
+  /* ---------- 09 · Form checks: name, email and digits-only phone ---------- */
   var emailRule = function (v) { return !v.trim() ? 'Please enter your email address.' : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email address, like name@company.com.'); };
   // Phone numbers are national numbers (country code chosen separately). An optional leading 0 is
   // ignored, which leaves 7 to 12 digits: covers Ghana (9), France (9), UK/US/Nigeria (10), Germany (10-11).
@@ -339,7 +347,7 @@
     updateCount();
   }
 
-  /* ---------- Form delivery (Web3Forms, https://web3forms.com) ----------
+  /* ---------- 10 · Form sending (Web3Forms, https://web3forms.com) and contact page ----------
      Two inboxes: travel enquiries go to ticketing, everything else to procurement.
      Paste each inbox's access key between its quotes (create it at web3forms.com with that email).
      Keys are public by design. Left empty, that inbox falls back to opening the visitor's email app. */
@@ -453,7 +461,7 @@
     });
   }
 
-  /* Contact page */
+  /* Contact page: start-up and service picked from the link */
   function initContactForm() {
     var form = $('#contact-form');
     if (!form) return;
@@ -486,7 +494,7 @@
     });
   }
 
-  /* ---------- Travel: airline logo marquee (duplicates the list for a seamless loop) ---------- */
+  /* ---------- 11 · Travel: airline marquee (copies the list for a seamless loop) ---------- */
   function initMarquee() {
     var rows = $$('.marquee');
     if (rows.length && !reduceMotion) {
@@ -506,7 +514,7 @@
     });
   }
 
-  /* ---------- Footer year ---------- */
+  /* ---------- 12 · Footer year and start-up ---------- */
   function initYear() { $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); }); }
 
   document.addEventListener('DOMContentLoaded', function () {
