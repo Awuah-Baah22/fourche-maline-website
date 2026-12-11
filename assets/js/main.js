@@ -41,9 +41,11 @@
         if (b) b.setAttribute('aria-expanded', 'false');
       });
     };
-    items.forEach(function (item) {
+    items.forEach(function (item, n) {
       var btn = $('.nav__link', item);
       var timer;
+      var menu = $('.dropdown', item);
+      if (menu) { menu.id = menu.id || 'nav-menu-' + (n + 1); btn.setAttribute('aria-controls', menu.id); }
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
         var open = !item.classList.contains('is-open');
@@ -287,10 +289,13 @@
 
   /* ---------- Accordion (About values) ---------- */
   function initAccordion() {
+    var panelCount = 0;
     $$('.accordion').forEach(function (acc) {
       var items = $$('.acc', acc);
       items.forEach(function (item) {
         var btn = $('.acc__btn', item);
+        var panel = $('.acc__panel', item);
+        if (panel) { panel.id = panel.id || 'acc-panel-' + (++panelCount); btn.setAttribute('aria-controls', panel.id); }
         btn.addEventListener('click', function () {
           var open = !item.classList.contains('is-open');
           items.forEach(function (o) { o.classList.remove('is-open'); $('.acc__btn', o).setAttribute('aria-expanded', 'false'); });
