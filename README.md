@@ -31,6 +31,7 @@ Live at https://fourchemalineenergy.com (Cloudflare Pages in the company Cloudfl
 
 Site files for search engines and hosting:
 - `sitemap.xml` and `robots.txt` list the pages for Google. Every address in them, and in each page's `canonical`, `og:` and `twitter:` tags and JSON-LD, uses `https://fourchemalineenergy.com`. If the domain ever changes, replace it in all of those places.
+- Visits are counted by Cloudflare Web Analytics (switched on in the Cloudflare Pages project; Cloudflare adds its own script to each page). The policy in `_headers` allows `static.cloudflareinsights.com` (script) and `cloudflareinsights.com` (data). It sets no cookies; the privacy notice mentions it.
 - `404.html` is shown by Cloudflare Pages for any missing page.
 - `_headers` sets security headers (including a Content Security Policy) and caching on Cloudflare Pages. If you add a new outside service (fonts, images, scripts, embeds), add its address to the policy or the browser will block it.
 - `favicon.ico`, `site.webmanifest` plus `assets/img/icon-192.png`, `icon-512.png`, `apple-touch-icon.png` and `favicon-32.png` give the site its app icon on phones.
