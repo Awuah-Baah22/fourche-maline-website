@@ -531,6 +531,23 @@ small { font-size: 13px; }
 .partner-head .eyebrow { margin-top: 12px; color: var(--teal-light); }
 .partner-head p { margin-top: 14px; color: rgba(255, 255, 255, .82); max-width: 620px; }
 
+/* Engineered Fire Piping: eFP-600 battery fire feature and product cards */
+.efp600 { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); border-radius: 28px; overflow: hidden; background: var(--navy); color: var(--white); }
+.efp600__media { min-height: 400px; }
+.efp600__media img { position: absolute; inset: 0; object-position: 45% 60%; }
+.efp600__body { padding: 48px; align-self: center; }
+.efp600 .eyebrow { color: var(--teal-light); text-align: left; }
+.efp600 h3 { margin-top: 14px; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; letter-spacing: -.02em; }
+.efp600__lead { margin-top: 14px; color: rgba(255, 255, 255, .8); }
+
+.efp-products { margin-top: 20px; }
+.product-card { display: flex; flex-direction: column; border-radius: 28px; overflow: hidden; background: var(--white); border: 1px solid var(--line); box-shadow: 0 30px 60px -44px rgba(7, 10, 43, .4); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 40px 70px -40px rgba(7, 10, 43, .45); }
+.product-card__media { aspect-ratio: 900 / 550; background: #eef0f3; }
+.product-card:hover .media img.is-loaded { transform: scale(1.04); }
+.product-card__body { padding: 28px 32px 32px; display: grid; gap: 12px; align-content: start; }
+.product-card p { color: var(--muted); }
+
 
 /* ---------- 14 · Travel: airline marquee ---------- */
 .marquee { overflow: hidden; padding: 6px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
@@ -761,6 +778,8 @@ a.iata-badge:hover { background: rgba(255, 255, 255, .18); color: var(--white); 
   .split { gap: 40px; }
   .iata-card { grid-template-columns: auto minmax(0, 1fr); }
   .iata-card .btn { grid-column: 1 / -1; justify-self: start; }
+  .efp600 { grid-template-columns: minmax(0, 1fr); }
+  .efp600__media { min-height: 340px; }
 }
 
 /* Phones */
@@ -779,6 +798,10 @@ a.iata-badge:hover { background: rgba(255, 255, 255, .18); color: var(--white); 
   .cf-card { width: 72vw; max-width: 300px; height: 370px; }
   .row-card__body, .wide-card__body, .contact-form, .panel-dark, .cta-band { padding: 30px 24px; }
   .partner-head { padding: 28px 24px; }
+  .efp600__body { padding: 30px 24px; }
+  .efp600__media { min-height: 260px; }
+  .efp600__lead, .product-card p { text-align: left; }
+  .product-card__body { padding: 24px; }
   .gtile { min-height: 340px; }
   .gtile--sm { min-height: 300px; }
   .gtile__body { left: 24px; right: 24px; bottom: 24px; }
